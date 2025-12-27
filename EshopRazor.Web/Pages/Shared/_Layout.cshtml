@@ -1,0 +1,293 @@
+﻿@inject Microsoft.AspNetCore.Identity.SignInManager<EshopRazor.Domain.Entities.ApplicationUser> SignInManager
+@inject Microsoft.AspNetCore.Identity.UserManager<EshopRazor.Domain.Entities.ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] </title>
+
+
+    
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+
+    <!-- Bootstrap -->
+    <link href="~/css/bootstrap-grid.rtl.min.css" rel="stylesheet" />
+    <link href="~/css/bootstrap-reboot.rtl.min.css" rel="stylesheet" />
+    <link href="~/css/bootstrap-utilities.rtl.min.css" rel="stylesheet" />
+    <link href="~/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="~/css/bootstrap-icons.css" rel="stylesheet" />
+
+
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/sitecss.css" />
+    <link href="~/css/menucategory.css" rel="stylesheet" />
+
+</head>
+<body class="bgBody">
+
+    <!-- HEADER -->
+ 
+
+
+
+
+    <header class="header-flat shadow-sm">
+        <nav class="navbar navbar-expand-lg container py-2">
+
+            <!-- لوگو + عنوان -->
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <img src="~/logos/logosmall.png" />
+                <i class="fa-solid   me-2  TitleFont">@ViewData["Title"]</i>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- آیتم‌های ناوبری -->
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav  d-flex align-items-center nav-flat">
+
+                    <!-- دسته بندی -->
+                    <li class="nav-item">
+                       <!--  <a class="nav-link nav-flat-link" href="/Products">دسته‌بندی</a> -->
+
+                        <nav class="nav">
+                            <div class="menuCategory-btn">
+                                <i class="fa-solid fa-bars"></i>
+                            <!--  <span class="arrow">▼</span> -->
+                            <img src="~/fonts/svg/list.svg" />
+                                دسته‌بندی کالاها
+
+
+                                <div class="mega-menuCategory">
+                                    <!-- ستون راست -->
+                                    <ul class="mega-right">
+                                        <li data-target="home">
+                                            <i class="fa-solid fa-house"></i> لوازم خانگی
+                                        </li>
+                                        <li data-target="mobile">
+                                            <i class="fa-solid fa-mobile-screen"></i> گوشی موبایل
+                                        </li>
+                                    </ul>
+
+                                    <!-- ستون چپ -->
+                                    <div class="mega-left">
+
+                                        <!-- لوازم خانگی -->
+                                        <div class="submenuCategory active" id="home">
+                                            <h4>لوازم خانگی</h4>
+                                            <ul>
+                                                <li>یخچال</li>
+                                                <li>ماشین لباسشویی</li>
+                                                <li>سرخ‌کن</li>
+                                                <li>قهوه‌ساز</li>
+                                                <li>جاروبرقی</li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- موبایل -->
+                                        <div class="submenuCategory" id="mobile">
+                                            <h4>گوشی موبایل</h4>
+                                            <ul>
+                                                <li>سامسونگ</li>
+                                                <li>اپل</li>
+                                                <li>شیائومی</li>
+                                                <li>نوکیا</li>
+                                                <li>ال‌جی</li>
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+
+
+
+
+                    </li>
+
+                    <!-- سرچ فلت -->
+                    <li class="nav-item ms-3">
+
+                        <div class="input-group search-flat-box">
+                                    <span class="input-group-text" id="basic-addon1">
+                                      <img src="~/fonts/svg/search.svg" />
+
+                                    </span>
+                                <input type="text" id="searchbox" class="form-control" placeholder="جستجو در محصولات...">
+                                </div>
+
+
+                        
+                    </li>
+                </ul>
+
+                <!-- بخش ورود / عضویت -->
+                <div class="d-flex align-items-center ms-3 auth-flat">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a href="/Profile/Orders" class="btn btn-light btn-sm me-2">سفارش‌ها</a>
+                        <form method="post" asp-page="/Account/Logout">
+                            <button class="btn btn-danger btn-sm">خروج</button>
+                        </form>
+                    }
+                    else
+                    {
+
+                        <div class="btn-group w-100 w-lg-auto login-register-group">
+
+                            <!-- دکمه ورود -->
+                            <a href="/Account/Login"
+                               class="btn login-btn d-flex align-items-center gap-2 ">
+                                
+                            <!--  <i class="fa-solid  fa-sign-in"></i> -->
+                            <!-- <svg style="width: 24px; height: 24px; fill: var(--color-icon-high-emphasis);"><use xlink:href="#registerationSignIn"></use></svg> -->
+                                <img src="~/fonts/svg/box-arrow-left.svg" />
+                                ورود
+                        </a>
+
+                            <!-- دکمه عضویت -->
+                        <a href="/Account/Register"
+                               class="btn  register-btn d-flex align-items-center gap-2 ">
+                            <img src="~/fonts/svg/person-plus.svg" />
+                                 ثبت‌نام
+                            </a>
+
+                        </div>
+
+
+
+
+                    }
+                </div>
+
+                <!-- سبد خرید -->
+                <a class=" ms-3 position-relative" href="/Cart" >
+                <!--   <i class="fa-solid fa-shopping-cart fs-5"></i> -->
+                    <span id="cart-count" class="btn btn-light" style="border:1px thin #000 !important; height:32px;">
+                    <img src="~/fonts/svg/cart.svg" />
+                      
+
+                    </span>
+                </a>
+            </div>
+        </nav>
+    </header> 
+
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class=" py-3 border-top mt-5 footerstyle">
+        <div class="container text-center text-muted">
+            © @DateTime.Now.Year - @ViewData["MessageFooter"]
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    @* <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> *@
+    <script src="~/js/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    @* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> *@
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="~/js/sitesj.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+
+
+    <script>
+        const searchBox = document.getElementById("searchbox");
+        const resultBox = document.getElementById("search-results");
+
+        searchBox.addEventListener("keyup", function () {
+            let term = this.value.trim();
+
+            if (term.length < 2) {
+                resultBox.classList.add("d-none");
+                return;
+            }
+
+            fetch(`/Products/Search?term=${encodeURIComponent(term)}`)
+                .then(res => res.json())
+                .then(data => {
+
+                    if (data.length === 0) {
+                        resultBox.innerHTML = `<span class="list-group-item">موردی یافت نشد</span>`;
+                        resultBox.classList.remove("d-none");
+                        return;
+                    }
+
+                    let html = "";
+
+                    data.forEach(item => {
+                        html += `
+                            <a href="/Products/Details/${item.id}"
+                               class="list-group-item list-group-item-action">
+                                <div class="d-flex align-items-center">
+
+                                    <img src="${item.imageUrl}"
+                                         class="me-2" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+
+                                    <div>
+                                        <div class="fw-bold">${item.title}</div>
+                                        <small class="text-muted">${item.price.toLocaleString()} تومان</small>
+                                    </div>
+
+                                </div>
+                            </a>
+                        `;
+                    });
+
+                    resultBox.innerHTML = html;
+                    resultBox.classList.remove("d-none");
+                });
+        });
+
+        // بستن Suggestion هنگام کلیک بیرون
+        document.addEventListener("click", function (e) {
+            if (!searchBox.contains(e.target)) {
+                resultBox.classList.add("d-none");
+            }
+        });
+
+
+        // CategoryMenu
+                const categories = document.querySelectorAll('.mega-right li');
+        const submenuCategorys = document.querySelectorAll('.submenuCategory');
+
+        categories.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const target = item.getAttribute('data-target');
+
+                submenuCategorys.forEach(sub => sub.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

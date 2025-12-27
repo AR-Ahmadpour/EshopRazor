@@ -1,0 +1,44 @@
+@page
+@model EshopRazor.Web.Pages.Cart.IndexModel
+@{
+    ViewData["Title"] = "سبد خرید";
+}
+
+<h2>سبد خرید</h2>
+
+@if (!Model.Items.Any())
+{
+    <p>سبد شما خالی است.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>محصول</th><th>قیمت</th><th>تعداد</th><th>جمع</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var it in Model.Items)
+            {
+                <tr>
+                    <td>@it.Title</td>
+                    <td>@it.UnitPrice</td>
+                    <td>
+                        <form method="post" asp-page-handler="Update">
+                            <input type="hidden" name="productId" value="@it.ProductId" />
+                            <input type="number" name="qty" value="@it.Quantity" class="form-control" style="width:80px" />
+                            <button class="btn btn-sm btn-primary mt-1">بروزرسانی</button>
+                        </form>
+                    </td>
+                    <td>@it.LineTotal()</td>
+                    <td>
+                        <form method="post" asp-page-handler="Remove">
+                            <input type="hidden" name="productId" value="@it.ProductId" />
+                            <button class="btn btn-sm btn-danger">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mb-3">جمع کل: <strong>@Model.Items.Sum(i => i.LineTotal())</strong></div>
+    <a asp-page="/Checkout/Index" class="btn btn-success">ادامه به پرداخت</a>
+}

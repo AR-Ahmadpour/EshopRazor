@@ -1,0 +1,36 @@
+@page
+@model RegisterModel
+@{
+    Layout = "_Layout";
+
+}
+<div class="container mt-4">
+    <h3>ثبت نام</h3>
+    <form method="post">
+        <div class="mb-2">
+            <label>ایمیل</label>
+            <input asp-for="Input.Email" style="width:300px" class="form-control" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-2">
+            <label>نام کامل</label>
+            <input asp-for="Input.FullName"  style="width:300px"class="form-control" />
+            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-2">
+            <label>رمز عبور</label>
+            <input asp-for="Input.Password" style="width:300px" class="form-control" type="password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="mb-2">
+            <label>تکرار رمز</label>
+            <input asp-for="Input.ConfirmPassword" style="width:300px" class="form-control" type="password" />
+            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+        </div>
+        <div  class="Contractstyle" >
+            <label id="ConditionRegister"> @ViewData["ConditionRegister"]</label>
+        </div>
+        <button class="btn btn-primary">ثبت نام</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

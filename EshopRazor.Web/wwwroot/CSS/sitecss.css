@@ -1,0 +1,346 @@
+﻿
+
+@font-face {
+    font-family: 'IRANSans';
+    src: url('../fonts/IranianSans.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'byekan';
+    src: url('../fonts/byekan.ttf') format('truetype');
+}
+
+
+    body {
+    font-family: 'IRANSans', tahoma, sans-serif;
+    background: #dcdfe2;
+    background-color: #dcdfe2;
+}
+.bgBody {
+    background-color: #f4f5f6;
+    font-family: 'byekan', 'IRANSans',tahoma, sans-serif;
+}
+.nav-link {
+    font-weight: 500;
+}
+
+.card-product {
+    transition: 0.25s;
+}
+
+    .card-product:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+.product-img {
+    height: 230px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #198754;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: #999;
+    font-size: .9rem;
+}
+
+.badge-discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: crimson;
+}
+
+.heaferstyle {
+    background-color: #f4f5f5;
+}
+.TitleFont {
+    
+    font-family: byekan;
+    font-size:large;
+    color:black;
+    text-shadow: 1px 1px 5px #323232;
+}
+
+
+
+.btnlogin {
+    border-radius: 0;
+    border-top-right-radius: 5px !important;
+    border-bottom-right-radius: 5px !important;
+}
+
+.btnMember {
+    border-radius: 0;
+    border-top-left-radius: 5px !important;
+    border-bottom-left-radius: 5px !important;
+}
+.footerstyle {
+    background-color: #dcdfe2;
+    color:black;
+}
+.Contractstyle {
+    padding-bottom: 10px;
+    padding-top: 10px;
+    font-family: byekan;
+    font-size: large;
+    color: #171616;
+}
+
+
+
+
+
+
+
+
+
+/* گروه دکمه‌ها */
+.login-register-group .btn {
+    padding: 5px 10px;
+    border: none;
+    font-weight: 400;
+    color:white;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* دکمه ورود (آبی گرادیانت) */
+.login-btn {
+    background: #00a6ff;
+    height: 32px;
+    /*        linear-gradient(45deg, #007bff, #00a6ff);
+*/ color: #fff;
+}
+
+    .login-btn:hover {
+        transform: translateY(-1px);
+        background: #1eb1fc;
+        box-shadow: 0 6px 18px rgba(0, 132, 255, 0.35);
+    }
+
+/* دکمه عضویت (سبز گرادیانت) */
+.register-btn {
+    background: #00a6ff;
+    height:32px;
+    /*    background: linear-gradient(45deg, #28a745, #3ddc84);*/
+    color: #fff;
+}
+
+    .register-btn:hover {
+        transform: translateY(-1px);
+        background: #1eb1fc;
+        box-shadow: 0 6px 18px rgba(0, 132, 255, 0.35);
+    }
+
+        /* آیکون ها هنگام Hover تکان ظریف می‌خورند */
+        .login-btn:hover .icon,
+        .register-btn:hover .icon {
+            transform: scale(1.15);
+            transition: 0.25s ease;
+        }
+
+/* موبایل: دکمه‌ها فول‌عرض شوند */
+@media (max-width: 992px) {
+    .login-register-group {
+        width: 100%;
+    }
+
+        .login-register-group .btn {
+            width: 100%;
+            justify-content: center;
+            border-radius: 50px !important;
+        }
+}
+
+
+
+
+
+/* 8888888888888888888888888888888888888888888888888888888888  */
+
+/* رنگ‌ها */
+:root {
+    --flat-blue: #2196F3;
+    --flat-green: #4CAF50;
+    --flat-red: #F44336;
+    --flat-yellow: #FFCA28;
+    --flat-dark: #212121;
+    --flat-gray: #f0f0f0;
+}
+
+/* هدر */
+.header-flat {
+  /*  background: var(--flat-blue);*/
+    color: white;
+    border-bottom: 3px solid rgba(0,0,0,0.1);
+}
+
+/* لوگو */
+.logo-flat {
+    height: 40px;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.15));
+}
+
+.site-title-flat {
+    font-family: byekan;
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* لینک‌ها */
+.nav-flat-link {
+    color: white !important;
+    font-weight: 500;
+    padding: 6px 10px !important;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+    .nav-flat-link:hover {
+        background: rgba(255,255,255,0.15);
+    }
+
+/* سرچ فلت */
+.search-flat-box {
+    width: 430px;
+}
+
+.search-flat {
+    height: 36px;
+    border-radius: 6px;
+    padding-left: 34px;
+    border: none;
+    /*background: white url('../fonts/search.svg') no-repeat 10px center;*/
+    background-size: 16px;
+}
+
+    .search-flat:focus {
+        box-shadow: 0 0 6px rgba(255,255,255,0.4);
+    }
+
+@media (max-width: 992px) {
+    .search-flat {
+        width: 100%;
+    }
+}
+/* دکمه ورود */
+.login-flat {
+    background: white;
+    color: var(--flat-blue);
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 5px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+    .login-flat:hover {
+        background: #e8e8e8;
+    }
+
+/* دکمه عضویت */
+.register-flat {
+    background: var(--flat-green);
+    color: white;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+    .register-flat:hover {
+        background: #43a047;
+    }
+
+/* سبد خرید */
+.cart-flat {
+    color: white;
+    transition: 0.25s;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+    .cart-flat:hover {
+        color: var(--flat-yellow);
+    }
+
+.cart-flat-badge {
+    position: absolute;
+    top: 0px;
+    right: -1px;
+    background: var(--flat-red);
+    padding: 3px 6px;
+    font-size: 0.7rem;
+}
+
+/* واکنش‌گرا */
+@media (max-width: 992px) {
+    .search-flat-box {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .nav-flat {
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch !important;
+    }
+
+    .nav-flat-link {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .auth-flat {
+        margin-top: 10px;
+    }
+}
+
+
+
+
+
+.menu-item {
+    margin-bottom: 10px;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: right;
+}
+
+    .menu-btn:hover {
+        background: #0056b3;
+    }
+
+.submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: white;
+    display: none;
+    border: 1px solid #ddd;
+}
+
+    .submenu li {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+    }
+
+        .submenu li:hover {
+            background: #f0f0f0;
+        }

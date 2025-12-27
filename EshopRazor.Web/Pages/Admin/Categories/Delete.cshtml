@@ -1,0 +1,11 @@
+﻿@page
+@model EshopRazor.Web.Areas.Admin.Pages.Categories.DeleteModel
+
+<h3>حذف دسته‌بندی</h3>
+
+<p>در حال حذف دسته با شناسه: @Model.Id</p>
+
+<form method="post">
+    <button class="btn btn-danger">تایید حذف</button>
+    <a asp-page="Index" class="btn btn-secondary">انصراف</a>
+</form>

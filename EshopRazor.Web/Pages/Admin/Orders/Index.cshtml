@@ -1,0 +1,22 @@
+﻿@page
+@model EshopRazor.Web.Admin.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = "مدیریت سفارش‌ها";
+}
+<h2>سفارش‌ها</h2>
+<table class="table">
+    <thead><tr><th>شماره</th><th>کاربر</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var o in Model.Orders)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.User?.Email</td>
+                <td>@o.CreatedAt.ToLocalTime()</td>
+                <td>@o.Total</td>
+                <td>@o.Status</td>
+                <td><a asp-page="Details" asp-route-id="@o.Id" class="btn btn-sm btn-primary">جزئیات</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

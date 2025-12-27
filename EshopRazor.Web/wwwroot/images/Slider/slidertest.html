@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>اسلایدر تصویر — Slide & Fade</title>
+<style>
+/* ====== پایه ====== */
+:root {
+  --h: 330px;
+  --t: .8s;
+}
+body { font-family: sans-serif; direction:rtl; background:#f4f4f4; padding:25px; }
+
+.slider {
+  width:100%; max-width:900px; height:var(--h);
+  position:relative; margin:auto; overflow:hidden;
+  border-radius:14px; background:#000;
+}
+
+/* همه اسلایدها */
+.slides { height:100%; width:100%; position:relative; }
+.slide {
+  width:100%; height:100%; position:absolute; inset:0;
+  opacity:0; transition:opacity var(--t) ease;
+  display:flex; align-items:center; justify-content:center;
+}
+.slide img {
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1); transition:transform var(--t) ease;
+}
+.slide.is-active { opacity:1; }
+
+/* ====== افکت Zoom ====== */
+.slider[data-effect="zoom"] .slide.is-active img {
+  transform:scale(1.15);
+}
+
+/* ====== افکت Parallax ====== */
+.slider[data-effect="parallax"] .slides {
+  perspective:800px;
+}
+.slider[data-effect="parallax"] .slide img {
+  transform:translateZ(-120px) scale(1.2);
+}
+.slider[data-effect="parallax"] .slide.is-active img {
+  transform:translateZ(0) scale(1);
+}
+
+/* ====== افکت Cube ====== */
+.slider[data-effect="cube"] .slides {
+  transform-style:preserve-3d;
+  perspective:900px;
+}
+.slider[data-effect="cube"] .slide {
+  opacity:1 !important;
+  backface-visibility:hidden;
+}
+.slider[data-effect="cube"] .slide:nth-child(1){ transform:rotateY( 0deg) translateZ(450px); }
+.slider[data-effect="cube"] .slide:nth-child(2){ transform:rotateY(90deg) translateZ(450px); }
+.slider[data-effect="cube"] .slide:nth-child(3){ transform:rotateY(180deg) translateZ(450px); }
+.slider[data-effect="cube"] .slide:nth-child(4){ transform:rotateY(270deg) translateZ(450px); }
+
+.slider[data-effect="cube"] .slides.rotate-0  { transform:rotateY(0deg); }
+.slider[data-effect="cube"] .slides.rotate-1  { transform:rotateY(-90deg); }
+.slider[data-effect="cube"] .slides.rotate-2  { transform:rotateY(-180deg); }
+.slider[data-effect="cube"] .slides.rotate-3  { transform:rotateY(-270deg); }
+
+/* ====== دکمه‌ها ====== */
+.btn {
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:45px; height:45px; border-radius:50%; border:0;
+  background:rgba(255,255,255,.9); cursor:pointer;
+}
+.btn.left { left:10px; }
+.btn.right { right:10px; }
+
+/* دات‌ها */
+.dots {
+  position:absolute; bottom:12px; left:50%;
+  transform:translateX(-50%); display:flex; gap:8px;
+}
+.dot {
+  width:12px; height:12px; border-radius:50%;
+  background:#bbb; cursor:pointer;
+}
+.dot.is-active { background:#ff4d4d; }
+</style>
+</head>
+<body>
+
+<h1>اسلایدر تصویر — CSS + JS (slide / fade)</h1>
+
+<!-- data-effect: "slide" (پیش‌فرض) یا "fade" -->
+<div class="slider" id="my-slider" data-effect="slide" aria-roledescription="carousel">
+  <div class="slides">
+    <div class="slide is-active">
+      <img src="Layer-1.png" alt="منظره ۱" draggable="false" />
+      <div class="caption">منظره‌ی ۱</div>
+    </div>
+    <div class="slide">
+      <img src="Layer-2.png" alt="منظره ۲" draggable="false" />
+      <div class="caption">منظره‌ی ۲</div>
+    </div>
+    <div class="slide">
+      <img src="Layer-3.png" alt="منظره ۳" draggable="false" />
+      <div class="caption">منظره‌ی ۳</div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <button class="control left" aria-label="قبلی">
+    <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+  </button>
+  <button class="control right" aria-label="بعدی">
+    <svg viewBox="0 0 24 24"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+  </button>
+
+  <!-- dots -->
+  <div class="dots" aria-hidden="false"></div>
+</div>
+
+<script>
+(function(){
+  const slider = document.getElementById('my-slider');
+  const slidesContainer = slider.querySelector('.slides');
+  const slides = Array.from(slider.querySelectorAll('.slide'));
+  const prevBtn = slider.querySelector('.control.left');
+  const nextBtn = slider.querySelector('.control.right');
+  const dotsWrap = slider.querySelector('.dots');
+  const effect = (slider.dataset.effect || 'slide').toLowerCase();
+  let current = 0;
+  let autoplay = true;
+  let interval = 4000;
+  let timer = null;
+  let isDragging = false;
+  let startX = 0;
+  let deltaX = 0;
+
+  // build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i===0 ? ' is-active' : '');
+    d.setAttribute('aria-label', `رفتن به اسلاید ${i+1}`);
+    d.onclick = () => { goTo(i); resetAutoplay(); };
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function updateDots(){
+    dots.forEach((d,i)=> d.classList.toggle('is-active', i===current));
+  }
+
+  function goTo(index){
+    index = (index + slides.length) % slides.length;
+    // fade
+    if(effect === 'fade'){
+      slides.forEach((s,i) => s.classList.toggle('is-active', i===index));
+    } else { // slide
+      slidesContainer.style.transform = `translateX(-${index*100}%)`;
+      // keep is-active class for semantics
+      slides.forEach((s,i)=> s.classList.toggle('is-active', i===index));
+    }
+    current = index;
+    updateDots();
+  }
+
+  function next(){ goTo(current+1); }
+  function prev(){ goTo(current-1); }
+
+  // Buttons
+  nextBtn.addEventListener('click', () => { next(); resetAutoplay(); });
+  prevBtn.addEventListener('click', () => { prev(); resetAutoplay(); });
+
+  // Autoplay
+  function startAutoplay(){
+    if(!autoplay) return;
+    stopAutoplay();
+    timer = setInterval(next, interval);
+  }
+  function stopAutoplay(){ if(timer) { clearInterval(timer); timer = null; } }
+  function resetAutoplay(){ stopAutoplay(); startAutoplay(); }
+
+  // pause on hover/focus
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('focusin', stopAutoplay);
+  slider.addEventListener('mouseleave', startAutoplay);
+  slider.addEventListener('focusout', startAutoplay);
+
+  // keyboard
+  window.addEventListener('keydown', (e) => {
+    if(document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    if(e.key === 'ArrowLeft') { prev(); resetAutoplay(); }
+    if(e.key === 'ArrowRight') { next(); resetAutoplay(); }
+  });
+
+  // touch / swipe
+  slider.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    deltaX = 0;
+    stopAutoplay();
+  }, {passive:true});
+
+  slider.addEventListener('touchmove', (e) => {
+    if(!isDragging) return;
+    deltaX = e.touches[0].clientX - startX;
+    // optionally, we could move slidesContainer for dragging feeling (left as simple)
+  }, {passive:true});
+
+  slider.addEventListener('touchend', (e) => {
+    isDragging = false;
+    if(Math.abs(deltaX) > 50){
+      if(deltaX > 0) prev(); else next();
+    }
+    startAutoplay();
+  });
+
+  // mouse drag (desktop)
+  slider.addEventListener('mousedown', (e) => {
+    isDragging = true; startX = e.clientX; deltaX = 0; stopAutoplay();
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', (e) => {
+    if(!isDragging) return;
+    deltaX = e.clientX - startX;
+  });
+  window.addEventListener('mouseup', (e) => {
+    if(!isDragging) return;
+    isDragging = false;
+    if(Math.abs(deltaX) > 50){
+      if(deltaX > 0) prev(); else next();
+    }
+    startAutoplay();
+  });
+
+  // initial layout for fade: ensure only first active
+  if(effect === 'fade'){
+    slides.forEach((s,i) => s.classList.toggle('is-active', i===0));
+  } else {
+    slidesContainer.style.transform = 'translateX(0)';
+  }
+
+  // Accessibility: set roles
+  slider.setAttribute('role','region');
+  slider.setAttribute('aria-label','اسلایدر تصاویر');
+
+  // start autoplay
+  startAutoplay();
+
+  // expose small API (optional)
+  slider.slider = { goTo, next, prev, startAutoplay, stopAutoplay };
+})();
+</script>
+
+</body>
+</html>

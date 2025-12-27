@@ -1,0 +1,119 @@
+﻿body {
+}
+/* ===== MAIN menuCategory BUTTON ===== */
+.menuCategory-btn {
+    position: relative;
+    padding: 5px;
+    padding-bottom :0 !important;
+    cursor: pointer;
+    color: #333;
+    font-weight: bold;
+}
+
+    .menuCategory-btn i {
+        margin-left: 8px;
+    }
+
+/* ===== MEGA menuCategory ===== */
+.mega-menuCategory {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    width: 800px;
+    height: 400px;
+    background: #fff;
+    display: none;
+    border: 1px solid #ddd;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    -moz-border-radius-bottomleft: 5px;
+    -moz-border-radius-bottomright: 5px;
+}
+
+.menuCategory-btn:hover .mega-menuCategory {
+    display: flex;
+    z-index:1;
+
+}
+
+.arrow {
+    transition: transform 0.3s;
+}
+
+
+
+
+/* ===== RIGHT SIDE (CATEGORIES) ===== */
+.mega-right {
+    width: 220px;
+    background: #f9f9f9;
+    border-left: 1px solid #eee;
+}
+
+    .mega-right li {
+        list-style: none;
+        padding: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .mega-right li:hover {
+            background: #ef394e;
+            color: white;
+        }
+
+        .mega-right li i {
+            width: 20px;
+        }
+
+/* ===== LEFT SIDE (SUB CATEGORIES) ===== */
+.mega-left {
+    flex: 1;
+    padding: 20px;
+}
+
+.submenuCategory {
+    display: none;
+}
+
+    .submenuCategory.active {
+        display: block;
+    }
+
+    .submenuCategory h4 {
+        margin-bottom: 35px;
+        color: #333;
+    }
+
+    .submenuCategory ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .submenuCategory li {
+        list-style: none;
+        padding: 8px;
+        cursor: pointer;
+        color: #555;
+    }
+
+        .submenuCategory li:hover {
+            color: #ef394e;
+        }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .mega-menuCategory {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .mega-right {
+        width: 100%;
+        border-left: none;
+    }
+}

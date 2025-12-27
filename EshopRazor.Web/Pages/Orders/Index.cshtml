@@ -1,0 +1,26 @@
+﻿@page
+@model EshopRazor.Web.Pages.Orders.IndexModel
+
+<h2>تاریخچه سفارش‌ها</h2>
+
+@if (!Model.Orders.Any())
+{
+    <p>سفارشی ثبت نکرده‌اید.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>شماره</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+        <tbody>
+            @foreach (var o in Model.Orders)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.CreatedAt.ToLocalTime()</td>
+                    <td>@o.Total</td>
+                    <td>@o.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

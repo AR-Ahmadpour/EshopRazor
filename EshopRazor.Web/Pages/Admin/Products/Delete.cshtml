@@ -1,0 +1,23 @@
+﻿@page "{id:int}"
+@model EshopRazor.Web.Pages.Admin.Products.DeleteModel
+
+<h2 class="text-danger mb-4">حذف محصول</h2>
+
+<div class="alert alert-warning">
+    آیا مطمئن هستید که می‌خواهید محصول زیر را حذف کنید؟
+</div>
+
+<div class="card p-3 mb-3">
+    <h5>@Model.Product.Title</h5>
+    <p>@Model.Product.Description</p>
+
+    @if (Model.Product.ProductImages.Count==0)
+    {
+        <img src="@Model.Product.ProductImages[0].ImageUrl" style="max-width:250px" />
+    }
+</div>
+
+<form method="post">
+    <button class="btn btn-danger">حذف</button>
+    <a asp-page="Index" class="btn btn-secondary">بازگشت</a>
+</form>

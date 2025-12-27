@@ -1,0 +1,42 @@
+﻿@page
+@model EshopRazor.Web.Areas.Admin.Pages.Categories.IndexModel
+
+<h2 class="mb-3">مدیریت دسته‌بندی‌ها</h2>
+
+<a class="btn btn-success mb-3" asp-page="Create">+ افزودن گروه کالای جدید</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>نام</th>
+            <th>توضیحات</th>
+            <th>وضعیت</th>
+            <th style="width:120px">عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Categories)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Description</td>
+                <td>
+                    @if (c.IsActived)
+                    {
+                        <span class="badge bg-success">فعال</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">غیرفعال</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-primary">ویرایش</a>
+                    <a asp-page="Delete" asp-route-id="@c.Id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('آیا از حذف گروه کالا مطمئن هستید؟')">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+﻿@page "{productId:int}"
+@model EshopRazor.Web.Pages.Admin.Products.GalleryModel
+
+<h2>گالری تصاویر محصول: @Model.Product?.Title</h2>
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Add">
+    <input type="hidden" name="productId" value="@Model.Product?.Id" />
+
+    <input type="file" multiple class="form-control mb-3" asp-for="UploadImages" />
+
+    <button class="btn btn-success">آپلود تصاویر</button>
+</form>
+
+<hr />
+
+<div class="row">
+    @foreach (var img in Model.Images)
+    {
+        <div class="col-md-3 mb-3 text-center">
+            <img src="@img.ImageUrl" class="img-fluid mb-2" style="max-height:160px" />
+
+            <form method="post" asp-page-handler="Delete">
+                <input type="hidden" name="id" value="@img.Id" />
+                <input type="hidden" name="productId" value="@Model.Product.Id" />
+                <button class="btn btn-sm btn-danger">حذف</button>
+            </form>
+        </div>
+    }
+</div>

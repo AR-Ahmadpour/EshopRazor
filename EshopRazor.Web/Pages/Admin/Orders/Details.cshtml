@@ -1,0 +1,31 @@
+﻿@page "{id:int}"
+@model EshopRazor.Web.Admin.Pages.Orders.DetailsModel
+
+<h3>جزئیات سفارش #@Model.Order?.Id</h3>
+<p>کاربر: @Model.Order?.User?.Email</p>
+<p>وضعیت: @Model.Order?.Status</p>
+<p>جمع: @Model.Order?.Total</p>
+
+<h4>آیتم‌ها</h4>
+<table class="table">
+    <thead><tr><th>نام</th><th>تعداد</th><th>قیمت واحد</th></tr></thead>
+    <tbody>
+        @foreach (var it in Model.Order?.Items ?? new List<EshopRazor.Domain.Entities.OrderItem>())
+        {
+            <tr>
+                <td>@it.Product?.Title</td>
+                <td>@it.Quantity</td>
+                <td>@it.UnitPrice</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form method="post" asp-page-handler="ChangeStatus">
+    <div class="mb-3">
+        <label>وضعیت جدید</label>
+        <input asp-for="NewStatus" class="form-control" />
+    </div>
+    <button class="btn btn-primary">تغییر وضعیت</button>
+    <a asp-page="Index" class="btn btn-secondary">بازگشت</a>
+</form>

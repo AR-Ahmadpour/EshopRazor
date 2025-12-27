@@ -1,0 +1,25 @@
+﻿@page
+@model EshopRazor.Web.Areas.Admin.Pages.Categories.CreateModel
+
+<h3 class="mb-3">ایجاد گروه کالای جدید</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">عنوان </label>
+        <input asp-for="Category.Name" class="form-control" />
+        <span asp-validation-for="Category.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">توضیحات</label>
+        <textarea asp-for="Category.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Category.IsActived" class="form-check-input" />
+        <label class="form-check-label">فعال باشد؟</label>
+    </div>
+
+    <button class="btn btn-success">ثبت</button>
+    <a asp-page="Index" class="btn btn-secondary">انصراف</a>
+</form>

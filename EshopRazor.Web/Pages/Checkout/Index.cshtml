@@ -1,0 +1,32 @@
+﻿@page
+@model EshopRazor.Web.Pages.Checkout.IndexModel
+@{
+    ViewData["Title"] = "تسویه حساب";
+}
+
+<h2>تسویه حساب</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>نام گیرنده</label>
+        <input asp-for="OrderRequest.RecipientName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>آدرس</label>
+        <input asp-for="OrderRequest.AddressLine" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>شهر</label>
+        <input asp-for="OrderRequest.City" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>کد پستی</label>
+        <input asp-for="OrderRequest.PostalCode" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>تلفن</label>
+        <input asp-for="OrderRequest.Phone" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" type="submit" asp-page-handler="Pay">پرداخت و ثبت سفارش</button>
+</form>

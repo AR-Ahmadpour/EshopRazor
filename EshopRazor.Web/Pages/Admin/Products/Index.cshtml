@@ -1,0 +1,88 @@
+﻿@page
+@model EshopRazor.Web.Pages.Admin.Products.IndexModel
+
+<h2 class="mb-3">مدیریت محصولات</h2>
+
+<a asp-page="Create" class="btn btn-success mb-3">+ محصول جدید</a>
+
+<form method="get" class="card p-3 mb-4">
+    <div class="row">
+        <div class="col-md-4 mb-2">
+            <input name="Search" value="@Model.Search" class="form-control" placeholder="جستجو..." />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <select name="CategoryId" class="form-select">
+                <option value="">دسته‌بندی (همه)</option>
+                @foreach (var cat in Model.CategoryList)
+                {
+                    <option value="@cat.Value" selected="@(cat.Value == Model.CategoryId?.ToString())">@cat.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2 mb-2">
+            <select name="IsActive" class="form-select">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="true" selected="@(Model.IsActive == true)">فعال</option>
+                <option value="false" selected="@(Model.IsActive == false)">غیرفعال</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 mb-2">
+            <input type="checkbox" name="FestivalOnly" value="true" checked="@(Model.FestivalOnly == true)" />
+            <label>فقط جشنواره</label>
+        </div>
+
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100">فیلتر</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>تصویر</th>
+            <th>عنوان</th>
+            <th>قیمت</th>
+            <th>وضعیت</th>
+            <th>دسته</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>
+                   @*  @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" style="height:50px" />
+                    } *@
+                </td>
+                <td>@item.Title</td>
+                <td>@item.PriceAfterDiscount()</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success">فعال</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">غیرفعال</span>
+                    }
+                </td>
+                <td>@item.Category?.Name</td>
+
+                <td>
+                    <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">ویرایش</a>
+                    <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">حذف</a>
+                    <a asp-page="Gallery" asp-route-productId="@item.Id" class="btn btn-sm btn-warning">گالری</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
